@@ -59,16 +59,48 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-16T15:57:58.229Z  
+**Submitted:** 2026-12-16T15:58:26.382Z  
 
 ```c_cpp
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
+#include <algorithm>
 using namespace std;
+void solve() {
+    int N;
+    if (!(cin >> N)) return;
+    vector<int> freq(N + 1, 0);
+    for (int i = 0; i < N; ++i) {
+        int a;
+        cin >> a;
+        freq[a]++;
+    }
+    int initial_anon = 0;
+    int singletons = 0;
+
+    for (int val = 1; val <= N; ++val) {
+        if (freq[val] >= 2) {
+            initial_anon += freq[val];
+        } else if (freq[val] == 1) {
+            singletons++;
+        }
+    }
+    int gain = min(2, singletons);
+    cout << initial_anon + gain << "\n";
 
 int main() {
-	// your code goes here
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
 
+    int T;
+    if (cin >> T) {
+        while (T--) {
+            solve();
+        }
+    }
+    return 0;
 }
+
 
 ```
 
