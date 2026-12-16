@@ -65,10 +65,10 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-16T15:53:55.142Z  
+**Submitted:** 2026-12-16T15:54:18.102Z  
 
 ```c_cpp
-#include <#bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
 void solve() {
     int N;
