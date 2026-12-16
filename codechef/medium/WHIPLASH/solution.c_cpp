@@ -21,18 +21,15 @@ void solve() {
 
     vector<long long> req(N, 0);
     for (int i = 0; i < N; ++i) {
-        // Maximum possible tokens by second D[i] is 3 * D[i]
         if (A[i] > 3 * D[i]) {
             cout << -1 << "\n";
             return;
         }
-        // Minimum fast seconds needed in [1, D[i]]
         if (A[i] > D[i]) {
             req[i] = (A[i] - D[i] + 1) / 2;
         }
     }
 
-    // Propagate requirements backward across intervals
     for (int i = N - 2; i >= 0; --i) {
         long long interval_len = D[i + 1] - D[i];
         req[i] = max(req[i], req[i + 1] - interval_len);
@@ -42,14 +39,10 @@ void solve() {
         cout << -1 << "\n";
         return;
     }
-
-    // Greedily take the minimum valid prefix fast-mode count forward
     long long fast_used = 0;
     for (int i = 0; i < N; ++i) {
         fast_used = max(fast_used, req[i]);
     }
-
-    // Total cost = 1 * (S - fast_used) + 5 * fast_used = S + 4 * fast_used
     cout << S + 4 * fast_used << "\n";
 }
 
