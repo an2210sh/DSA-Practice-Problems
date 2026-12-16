@@ -75,7 +75,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-16T16:03:11.218Z  
+**Submitted:** 2026-12-16T16:03:55.706Z  
 
 ```c_cpp
 #include <iostream>
@@ -86,26 +86,44 @@ using namespace std;
 
 void solve() {
     int N;
-    if (!(cin >> N)) return;
+    long long S;
+    if (!(cin >> N >> S)) return;
 
-    vector<int> freq(N + 1, 0);
+    vector<long long> D(N);
     for (int i = 0; i < N; ++i) {
-        int a;
-        cin >> a;
-        freq[a]++;
+        cin >> D[i];
     }
 
-    int singletons = 0;
-    for (int val = 1; val <= N; ++val) {
-        if (freq[val] == 1) {
-            singletons++;
+    vector<long long> A(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> A[i];
+    }
+
+    vector<long long> req(N, 0);
+    for (int i = 0; i < N; ++i) {
+        if (A[i] > 3 * D[i]) {
+            cout << -1 << "\n";
+            return;
+        }
+        if (A[i] > D[i]) {
+            req[i] = (A[i] - D[i] + 1) / 2;
         }
     }
 
-    int initial_anon = N - singletons;
-    int gain = min(2, singletons);
-    
-    cout << initial_anon + gain << "\n";
+    for (int i = N - 2; i >= 0; --i) {
+        long long interval_len = D[i + 1] - D[i];
+        req[i] = max(req[i], req[i + 1] - interval_len);
+    }
+
+    if (req[0] > D[0]) {
+        cout << -1 << "\n";
+        return;
+    }
+    long long fast_used = 0;
+    for (int i = 0; i < N; ++i) {
+        fast_used = max(fast_used, req[i]);
+    }
+    cout << S + 4 * fast_used << "\n";
 }
 
 int main() {
@@ -120,7 +138,6 @@ int main() {
     }
     return 0;
 }
-
 ```
 
 ---
