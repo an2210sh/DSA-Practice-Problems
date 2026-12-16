@@ -62,17 +62,21 @@ One possibility is for the matches to have lasted $4$, $3$, $3$ and $4$ sets, a 
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-16T15:51:44.815Z  
+**Submitted:** 2026-12-16T15:51:56.761Z  
 
 ```c_cpp
-#include <bits/stdc++.h>
+#include <iostream>
+#include <algorithm>
+
 using namespace std;
 
 int main() {
-	// your code goes here
-
+    int N, S;
+    if (cin >> N >> S) {
+        cout << max(0, S - 4 * N) << endl;
+    }
+    return 0;
 }
-
 ```
 
 ---
