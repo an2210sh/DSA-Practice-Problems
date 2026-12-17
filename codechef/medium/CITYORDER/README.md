@@ -77,17 +77,53 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-16T16:04:38.491Z  
+**Submitted:** 2026-12-16T16:05:39.256Z  
 
 ```c_cpp
-#include <bits/stdc++.h>
+#include <iostream>
+#include <vector>
+
 using namespace std;
 
-int main() {
-	// your code goes here
+void solve() {
+    int N;
+    long long K;
+    if (!(cin >> N >> K)) return;
 
+    vector<long long> P(N);
+    for (int i = 0; i < N; ++i) {
+        cin >> P[i];
+    }
+
+    vector<long long> x(N);
+    for (int i = 0; i < N; ++i) {
+        int prev = (i - 1 + N) % N;
+        long long diff = P[i] - P[prev];
+        if (diff > K - 1) {
+            cout << -1 << "\n";
+            return;
+        }
+        x[i] = K - diff;
+    }
+
+    for (int i = 0; i < N; ++i) {
+        cout << x[i] << (i + 1 == N ? "" : " ");
+    }
+    cout << "\n";
 }
 
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int T;
+    if (cin >> T) {
+        while (T--) {
+            solve();
+        }
+    }
+    return 0;
+}
 ```
 
 ---
