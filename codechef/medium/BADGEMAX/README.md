@@ -59,22 +59,27 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-16T15:58:26.382Z  
+**Submitted:** 2026-12-16T15:58:56.405Z  
 
 ```c_cpp
 #include <iostream>
 #include <vector>
 #include <algorithm>
+
 using namespace std;
+
 void solve() {
     int N;
     if (!(cin >> N)) return;
+
+    // Since 1 <= A_i <= N, we can use a frequency vector of size N + 1
     vector<int> freq(N + 1, 0);
     for (int i = 0; i < N; ++i) {
         int a;
         cin >> a;
         freq[a]++;
     }
+
     int initial_anon = 0;
     int singletons = 0;
 
@@ -85,8 +90,12 @@ void solve() {
             singletons++;
         }
     }
+
+    // We can pair up at most 2 singletons with a single change,
+    // or merge 1 singleton into an existing group of size >= 2.
     int gain = min(2, singletons);
     cout << initial_anon + gain << "\n";
+}
 
 int main() {
     ios_base::sync_with_stdio(false);
@@ -100,7 +109,6 @@ int main() {
     }
     return 0;
 }
-
 
 ```
 
